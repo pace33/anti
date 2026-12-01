@@ -10,7 +10,7 @@ const code=source.slice(start,end);
 function context(search=''){
  const calls=[];
  const result={text:'contract fixture, not inference'};
- const sandbox={window:{location:{search}},URLSearchParams,AIEDUE_KOREAN_FAST_VISION_MODEL:'Gemini 3.8 Flash (Low)',AIEDUE_KOREAN_FAST_TEXT_MODEL:'Gemini 3.8 Flash (Low)',getAiTextFromResponse:value=>value.text,createAiError:()=>new Error('contract error'),fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return{ok:true,json:async()=>result}},fetchStoryResource:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return{ok:true,json:async()=>result}}};
+ const sandbox={window:{location:{search}},URLSearchParams,AIEDUE_KOREAN_FAST_VISION_MODEL:'Gemini 4 Hydrogen (Low)',AIEDUE_KOREAN_FAST_TEXT_MODEL:'Gemini 4 Hydrogen (Low)',getAiTextFromResponse:value=>value.text,createAiError:()=>new Error('contract error'),fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return{ok:true,json:async()=>result}},fetchStoryResource:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return{ok:true,json:async()=>result}}};
  vm.createContext(sandbox);vm.runInContext(code,sandbox);return{sandbox,calls};
 }
 test('ordinary site retains automatic processing',async()=>{const{sandbox,calls}=context();await sandbox.callKoreanAiGenerate('학교',{profile:'korean-word-explanation'});assert.equal(calls[0].body.processingMode,'auto');assert.equal(calls[0].url,'/korean-ai/generate');});
