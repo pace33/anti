@@ -10624,7 +10624,7 @@ function parseAiJsonObject(rawText, fallback = {}) {
     }
 }
 
-const AIEDUE_KOREAN_FAST_VISION_MODEL = 'Gemini 3.8 Flash (Low)';
+const AIEDUE_KOREAN_FAST_VISION_MODEL = 'Gemini 4 Hydrogen (Low)';
 const AIEDUE_KOREAN_FAST_TEXT_MODEL = AIEDUE_KOREAN_FAST_VISION_MODEL;
 
 function getKoreanAiProcessingMode(options = {}) {

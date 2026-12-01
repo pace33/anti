@@ -161,7 +161,7 @@ jobs:
           grep -q 'aiedueKoreanDrawingsV2' /tmp/korean-app.js
           grep -q 'adjustStudentKoreanWallet' /tmp/korean-app.js
           grep -q 'warningTokens' /tmp/korean-app.js
-          grep -q 'AIEDUE_KOREAN_FAST_VISION_MODEL.*Flash (Low)' /tmp/korean-app.js
+          grep -q 'AIEDUE_KOREAN_FAST_VISION_MODEL.*Hydrogen (Low)' /tmp/korean-app.js
           grep -q 'AIEDUE_DRAWING_GENERATION_WAIT_NOTICE' /tmp/korean-app.js
           grep -q '이미지 생성에 약 5분 정도 걸릴 수 있어요.' /tmp/korean-index.html
           grep -q "profile: 'korean-note-photo'" /tmp/korean-app.js
