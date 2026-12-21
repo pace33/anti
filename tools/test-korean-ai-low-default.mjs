@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { assertWordCardSafety } from '../word-card-utils.mjs';
 const source = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-const low = 'Gemini 4 Hydrogen (Low)';
+const low = 'Gemini Hydrogen (Low)';
 const calls = [];
 let output = '{"words":["학교","나무"]}';
 const response = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ text: output, model: low }) }; };
